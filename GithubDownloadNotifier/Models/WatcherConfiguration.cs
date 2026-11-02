@@ -34,6 +34,9 @@ public sealed class DownloadWatcherConfiguration
 
     public int? LastDownloadTotal { get; set; }
 
+    /// <summary>Total at the start of the changes shown by the still-active notification.</summary>
+    public int? UnseenBaselineTotal { get; set; }
+
     public WatcherRunStatus LastRun { get; set; } = new();
 
     public WatcherLogConfiguration Logging { get; set; } = new();

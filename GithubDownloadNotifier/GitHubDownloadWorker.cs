@@ -109,7 +109,20 @@ public sealed class GitHubDownloadWorker(Context context, WorkerParameters worke
 
             if (shouldNotify)
             {
-                SendUpdateNotification(repository, delta, currentTotal);
+                // If the previous notification is still showing (not tapped or dismissed), keep counting from
+                // where it started so replacing it doesn't hide earlier downloads.
+                var stillShowing = IsNotificationActive(GetNotificationId(repository.Id));
+                var baseline = stillShowing ? repository.Download.UnseenBaselineTotal ?? previousTotal : previousTotal;
+                var shownDelta = baseline.HasValue ? currentTotal - baseline.Value : delta;
+                store.Update(latestDocument =>
+                {
+                    var latest = latestDocument.Repositories.FirstOrDefault(item => item.Id == repositoryId);
+                    if (latest is not null)
+                    {
+                        latest.Download.UnseenBaselineTotal = baseline;
+                    }
+                });
+                SendUpdateNotification(repository, shownDelta, currentTotal);
             }
 
             await WriteLogAsync(repository, new WatcherLogEntry
@@ -172,7 +185,7 @@ public sealed class GitHubDownloadWorker(Context context, WorkerParameters worke
 
         var message = delta switch
         {
-            > 0 => $"{delta} new downloads since the previous check ({currentTotal} total)",
+            > 0 => $"{delta} new downloads since you last looked ({currentTotal} total)",
             0 => $"No new downloads since the previous check ({currentTotal} total)",
             < 0 => $"Total changed by {delta} since the previous check ({currentTotal} total)",
             _ => $"{currentTotal} total downloads (first check)"
@@ -191,6 +204,12 @@ public sealed class GitHubDownloadWorker(Context context, WorkerParameters worke
 
         var manager = (NotificationManager?)ApplicationContext.GetSystemService(Context.NotificationService);
         manager?.Notify(GetNotificationId(repository.Id), notification);
+    }
+
+    private bool IsNotificationActive(int id)
+    {
+        var manager = (NotificationManager?)ApplicationContext.GetSystemService(Context.NotificationService);
+        return manager?.GetActiveNotifications()?.Any(item => item.Id == id) == true;
     }
 
     private static int GetNotificationId(string repositoryId)

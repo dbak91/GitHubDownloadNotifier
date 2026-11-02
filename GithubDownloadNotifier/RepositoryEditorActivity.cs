@@ -241,6 +241,7 @@ public sealed class RepositoryEditorActivity : Activity
             {
                 // The worker owns the baseline; don't overwrite it with the editor's stale copy.
                 _configuration!.Download.LastDownloadTotal = document.Repositories[index].Download.LastDownloadTotal;
+                _configuration.Download.UnseenBaselineTotal = document.Repositories[index].Download.UnseenBaselineTotal;
                 document.Repositories[index] = _configuration!;
             }
             else
