@@ -213,7 +213,16 @@ public sealed class GitHubDownloadWorker(Context context, WorkerParameters worke
     }
 
     private static int GetNotificationId(string repositoryId)
-        => 3000 + Math.Abs(StringComparer.Ordinal.GetHashCode(repositoryId) % 100000);
+    {
+        // string.GetHashCode is randomized per process, so use a stable hash (FNV-1a).
+        var hash = 2166136261u;
+        foreach (var character in repositoryId)
+        {
+            hash = (hash ^ character) * 16777619u;
+        }
+
+        return 3000 + (int)(hash % 100000);
+    }
 
     private void EnsureUpdateNotificationChannel()
     {

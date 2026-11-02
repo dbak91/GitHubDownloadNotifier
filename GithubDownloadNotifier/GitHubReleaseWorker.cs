@@ -179,7 +179,16 @@ public sealed class GitHubReleaseWorker(Context context, WorkerParameters worker
     }
 
     private static int GetNotificationId(string repositoryId)
-        => 103000 + Math.Abs(StringComparer.Ordinal.GetHashCode(repositoryId) % 100000);
+    {
+        // string.GetHashCode is randomized per process, so use a stable hash (FNV-1a).
+        var hash = 2166136261u;
+        foreach (var character in repositoryId)
+        {
+            hash = (hash ^ character) * 16777619u;
+        }
+
+        return 103000 + (int)(hash % 100000);
+    }
 
     private void EnsureNotificationChannel()
     {
