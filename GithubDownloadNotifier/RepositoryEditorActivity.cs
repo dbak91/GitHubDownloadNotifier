@@ -239,6 +239,8 @@ public sealed class RepositoryEditorActivity : Activity
             var index = document.Repositories.FindIndex(item => item.Id == _configuration!.Id);
             if (index >= 0)
             {
+                // The worker owns the baseline; don't overwrite it with the editor's stale copy.
+                _configuration!.Download.LastDownloadTotal = document.Repositories[index].Download.LastDownloadTotal;
                 document.Repositories[index] = _configuration!;
             }
             else
@@ -456,16 +458,7 @@ public sealed class RepositoryEditorActivity : Activity
                 _configuration.Download.Scope);
             var previous = _configuration.Download.LastDownloadTotal;
             var comparison = previous.HasValue ? currentTotal - previous.Value : (int?)null;
-            _configuration.Download.LastDownloadTotal = currentTotal;
-            _store!.Update(document =>
-            {
-                var saved = document.Repositories.FirstOrDefault(item => item.Id == _configuration.Id);
-                if (saved is not null)
-                {
-                    saved.Download.LastDownloadTotal = currentTotal;
-                }
-            });
-
+            // Read-only: advancing the baseline here would swallow downloads from the next scheduled check.
             EnsureTestChannel();
             var message = comparison switch
             {
