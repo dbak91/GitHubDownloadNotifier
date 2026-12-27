@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RepoDownloadNotifier.Tests/RepoDownloadNotifier.Tests.csproj" />
+  <Project Path="RepoDownloadNotifier/RepoDownloadNotifier.csproj" />
+</Solution>

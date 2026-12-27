@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<TargetFramework>net10.0</TargetFramework>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
+	<IsPackable>false</IsPackable>
+	<IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+	<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+	<PackageReference Include="xunit.v3" Version="3.2.2" />
+	<PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+  <ItemGroup>
+	<Compile Include="..\RepoDownloadNotifier\Models\WatcherConfiguration.cs" Link="Models\WatcherConfiguration.cs" />
+	<Compile Include="..\RepoDownloadNotifier\Models\WatcherJsonContext.cs" Link="Models\WatcherJsonContext.cs" />
+	<Compile Include="..\RepoDownloadNotifier\Services\LegacySettingsMigrator.cs" Link="Services\LegacySettingsMigrator.cs" />
+	<Compile Include="..\RepoDownloadNotifier\Services\ScheduleCalculator.cs" Link="Services\ScheduleCalculator.cs" />
+	<Compile Include="..\RepoDownloadNotifier\Services\ApiRequestBudgetCalculator.cs" Link="Services\ApiRequestBudgetCalculator.cs" />
+	<Compile Include="..\RepoDownloadNotifier\Services\WatcherStore.cs" Link="Services\WatcherStore.cs" />
+	<Compile Include="..\RepoDownloadNotifier\Services\WatcherLogFormatter.cs" Link="Services\WatcherLogFormatter.cs" />
+  </ItemGroup>
+</Project>

@@ -1,6 +1,12 @@
-# GitHub Download Notifier
+# Repo Download Notifier
 
-GitHub Download Notifier is a .NET 10 Android app that monitors GitHub release-asset download counts and new GitHub releases. Multiple repositories can be configured independently from the repository dashboard.
+Repo Download Notifier is a .NET 10 Android app that monitors GitHub release-asset download counts and new GitHub releases. Multiple repositories can be configured independently from the repository dashboard.
+
+- **Website:** [dbak91.co.uk/projects/githubdownloadnotifier.html](https://dbak91.co.uk/projects/githubdownloadnotifier.html)
+- **Android Package ID:** `uk.co.dbak91.repodownloadnotifier`
+- **Releases:** [GitHub Releases](https://github.com/dbak91/GitHubDownloadNotifier/releases/latest) (signed under `dbak91.co.uk`, with SHA-256 checksums)
+
+> **Upgrading from v5.2 or earlier:** From v5.3 onward, Repo Download Notifier uses the `uk.co.dbak91.repodownloadnotifier` package ID and a dedicated `dbak91.co.uk` release signing key. Please uninstall any earlier `com.companyname.GithubDownloadNotifier` build before installing v5.3+.
 
 
 <img width="1080" height="493" alt="Screenshot_20261010-164134" src="https://github.com/user-attachments/assets/aefb483c-cd59-4c1b-a17f-4f192d59f979" />
@@ -97,24 +103,24 @@ To preserve capacity under GitHub's unauthenticated limit, configurations with m
 Build the project with the .NET 10 Android workload installed:
 
 ```powershell
-dotnet build GithubDownloadNotifier.slnx
+dotnet build RepoDownloadNotifier.slnx
 ```
 
 Publish APK files:
 
 ```powershell
-dotnet publish GithubDownloadNotifier\GithubDownloadNotifier.csproj -c Release -p:PublishProfile=FolderProfile
+dotnet publish RepoDownloadNotifier\RepoDownloadNotifier.csproj -c Release -p:PublishProfile=FolderProfile
 ```
 
 Published APK files are written under:
 
-`GithubDownloadNotifier\bin\Release\net10.0-android36.0\publish\android-arm64\`
+`RepoDownloadNotifier\bin\Release\net10.0-android36.0\publish\android-arm64\`
 
 ### Release signing
 
 Version 5.2 uses the same FolderProfile workflow as SortNewest, FilesNewest, and AutoSortNewest: Release configuration, Android API 36, ARM64, a self-contained trimmed APK, local release signing, and APK signature verification. In Visual Studio, select Release, right-click the app project, choose Publish, and select FolderProfile.
 
-Release builds import `GithubDownloadNotifier/release-signing/GithubDownloadNotifier.signing.props`. It configures `AndroidKeyStore`, `AndroidSigningKeyStore`, `AndroidSigningKeyAlias`, `AndroidSigningKeyPass`, and `AndroidSigningStorePass`. The profile fails if release signing is missing, and verifies the signed APK. The signing directory and keystores are excluded from Git. Back up the keystore and signing credentials securely; future updates must use the same key.
+Release builds import `RepoDownloadNotifier/release-signing/RepoDownloadNotifier.signing.props`. It configures `AndroidKeyStore`, `AndroidSigningKeyStore`, `AndroidSigningKeyAlias`, `AndroidSigningKeyPass`, and `AndroidSigningStorePass`. The profile fails if release signing is missing, and verifies the signed APK. The signing directory and keystores are excluded from Git. Back up the keystore and signing credentials securely; future updates must use the same key.
 
 Version 5.2 reuses the permanent release key created for V5.0. It can update V5.0 signed with that key. V4.0 and V5.1 used different debug certificates and must be uninstalled first; record repository settings before uninstalling because uninstalling can erase app data. The signing/build workflow does not establish whether Google Play Protect will accept the APK.
 ## License
