@@ -9,7 +9,7 @@ using RepoDownloadNotifier.Services;
 
 namespace RepoDownloadNotifier;
 
-[Activity(Label = "@string/app_name", MainLauncher = true)]
+[Activity(Label = "@string/app_name", MainLauncher = true, Theme = "@style/dbak91_splash_theme")]
 public sealed class MainActivity : Activity
 {
     private const string LegacyPreferencesName = "github_download_notifier";
@@ -24,7 +24,9 @@ public sealed class MainActivity : Activity
 
     protected override void OnCreate(Bundle? savedInstanceState)
     {
+        Dbak91Splash.RestoreTheme(this);
         base.OnCreate(savedInstanceState);
+        Dbak91Splash.RestoreBackground(this);
         SetContentView(Resource.Layout.activity_main);
 
         _repositoryContainer = FindViewById<LinearLayout>(Resource.Id.repositoryContainer);
